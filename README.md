@@ -1,12 +1,12 @@
 # 🏨 Karavali Retreat — Hotel Management System
 
-> A modern, fullyfunctional JavaFX desktop application for managing hotel operations including rooms, guests, bookings, and billing.
+> A modern, fully functional JavaFX desktop application for managing hotel operations including rooms, guests, bookings, and billing.
 
 ---
 
 ## 📋 Overview
 
-**Karavali Retreat Hotel Management System** is a standalone JavaFX desktop application built with Java 21. It provides a complete hotel management workflow — from room setup and guest registration to booking management and invoice generation — all without requiring a database.
+**Karavali Retreat Hotel Management System** is a standalone JavaFX desktop application built with Java 21. It provides a complete hotel management workflow  from room setup and guest registration to booking management and invoice generation  all without requiring a database.
 
 ---
 
