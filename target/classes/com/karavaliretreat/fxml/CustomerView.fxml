@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.karavaliretreat.controller.CustomerController"
+            styleClass="page-root">
+    <center>
+        <SplitPane dividerPositions="0.65" styleClass="split-pane">
+            <VBox spacing="14" styleClass="table-section">
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Guest Directory" styleClass="section-title"/>
+                        <Label text="All registered guests and their details" styleClass="section-subtitle"/>
+                    </VBox>
+                    <HBox styleClass="module-badge">
+                        <Label text="GUEST CARE" styleClass="module-badge-text"/>
+                    </HBox>
+                    <Button text="New Guest" styleClass="btn-primary" onAction="#onNewCustomer"/>
+                </HBox>
+
+                <TextField fx:id="searchField"
+                           promptText="Search by name, ID, email or phone"
+                           styleClass="search-field"/>
+
+                <TableView fx:id="customerTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colId" text="GUEST ID" prefWidth="95"/>
+                        <TableColumn fx:id="colName" text="FULL NAME" prefWidth="145"/>
+                        <TableColumn fx:id="colEmail" text="EMAIL" prefWidth="175"/>
+                        <TableColumn fx:id="colPhone" text="PHONE" prefWidth="120"/>
+                        <TableColumn fx:id="colAddress" text="ADDRESS" prefWidth="160"/>
+                        <TableColumn fx:id="colIdProof" text="ID PROOF" prefWidth="120"/>
+                        <TableColumn fx:id="colAction" text="ACTIONS" prefWidth="150"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No guests found. Register a new guest to begin." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="16" styleClass="form-section">
+                <VBox spacing="3">
+                    <Label fx:id="formTitleLabel" text="Add New Guest" styleClass="form-title"/>
+                    <Label fx:id="customerIdLabel" text="ID: Auto-generated" styleClass="form-subtitle"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="13">
+                    <VBox spacing="5">
+                        <Label text="Full Name *" styleClass="field-label"/>
+                        <TextField fx:id="nameField"
+                                   promptText="Guest full name"
+                                   styleClass="input-field"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Email Address *" styleClass="field-label"/>
+                        <TextField fx:id="emailField"
+                                   promptText="guest@example.com"
+                                   styleClass="input-field"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Phone Number *" styleClass="field-label"/>
+                        <TextField fx:id="phoneField"
+                                   promptText="+91 XXXXX XXXXX"
+                                   styleClass="input-field"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Address" styleClass="field-label"/>
+                        <TextField fx:id="addressField"
+                                   promptText="Street, City, State"
+                                   styleClass="input-field"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="ID / Passport Number" styleClass="field-label"/>
+                        <TextField fx:id="idProofField"
+                                   promptText="Aadhaar / Passport / Voter ID"
+                                   styleClass="input-field"/>
+                    </VBox>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <VBox spacing="8">
+                    <Button text="Save Guest" styleClass="btn-primary" maxWidth="Infinity" onAction="#onSaveCustomer"/>
+                    <Button text="Clear" styleClass="btn-ghost" maxWidth="Infinity" onAction="#onNewCustomer"/>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

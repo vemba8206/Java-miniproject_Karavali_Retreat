@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.karavaliretreat.controller.BillingController"
+            styleClass="page-root">
+    <center>
+        <SplitPane dividerPositions="0.56" styleClass="split-pane">
+            <VBox spacing="14" styleClass="table-section">
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Billing &amp; Invoices" styleClass="section-title"/>
+                        <Label text="All generated bills after guest checkout" styleClass="section-subtitle"/>
+                    </VBox>
+                    <HBox styleClass="module-badge">
+                        <Label text="FINANCE" styleClass="module-badge-text"/>
+                    </HBox>
+                    <Button text="Refresh" styleClass="btn-secondary" onAction="#onRefresh"/>
+                </HBox>
+
+                <HBox spacing="12">
+                    <VBox styleClass="mini-stat" HBox.hgrow="ALWAYS" spacing="3">
+                        <Label text="TOTAL BILLS" styleClass="mini-stat-label"/>
+                        <Label fx:id="totalBillsLabel" text="0" styleClass="mini-stat-value"/>
+                    </VBox>
+                    <VBox styleClass="mini-stat mini-stat-green" HBox.hgrow="ALWAYS" spacing="3">
+                        <Label text="TOTAL REVENUE" styleClass="mini-stat-label"/>
+                        <Label fx:id="totalRevenueLabel" text="Rs. 0.00" styleClass="mini-stat-value"/>
+                    </VBox>
+                </HBox>
+
+                <TableView fx:id="billTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colBillId" text="BILL ID" prefWidth="105"/>
+                        <TableColumn fx:id="colBillCustomer" text="GUEST" prefWidth="145"/>
+                        <TableColumn fx:id="colBillRoom" text="ROOM" prefWidth="70"/>
+                        <TableColumn fx:id="colBillNights" text="NIGHTS" prefWidth="75"/>
+                        <TableColumn fx:id="colBillTotal" text="TOTAL" prefWidth="115"/>
+                        <TableColumn fx:id="colBillDate" text="DATE" prefWidth="105"/>
+                        <TableColumn fx:id="colBillAction" text="ACTIONS" prefWidth="165"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No bills yet. Bills appear after guest checkout." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="14" styleClass="form-section">
+                <VBox spacing="3">
+                    <Label text="Invoice Details" styleClass="form-title"/>
+                    <Label text="Select a bill to view full invoice" styleClass="form-subtitle"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox fx:id="invoicePanel" spacing="0" styleClass="invoice-panel"
+                      visible="false" VBox.vgrow="ALWAYS">
+                    <VBox styleClass="invoice-header" spacing="3">
+                        <Label text="KARAVALI RETREAT" styleClass="invoice-hotel-name"/>
+                        <Label text="Hotel and Resort | Coastal Karnataka" styleClass="invoice-hotel-sub"/>
+                        <Label text="INVOICE" styleClass="invoice-title"/>
+                    </VBox>
+
+                    <ScrollPane fitToWidth="true" styleClass="form-scroll" VBox.vgrow="ALWAYS">
+                        <VBox styleClass="invoice-body" spacing="14">
+                            <GridPane hgap="10" vgap="9">
+                                <columnConstraints>
+                                    <ColumnConstraints prefWidth="120"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Bill ID" styleClass="inv-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_billId" text="-" styleClass="inv-val" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Booking ID" styleClass="inv-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_bookingId" text="-" styleClass="inv-val" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Guest" styleClass="inv-key" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_customer" text="-" styleClass="inv-val" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                <Label text="Room #" styleClass="inv-key" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_room" text="-" styleClass="inv-val" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                <Label text="Room Type" styleClass="inv-key" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_type" text="-" styleClass="inv-val" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                <Label text="Rate" styleClass="inv-key" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_rate" text="-" styleClass="inv-val" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                <Label text="Nights" styleClass="inv-key" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_nights" text="-" styleClass="inv-val" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <Separator/>
+
+                            <GridPane hgap="10" vgap="8">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                    <ColumnConstraints prefWidth="115"/>
+                                </columnConstraints>
+
+                                <Label text="Room Charges" styleClass="inv-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_roomCharges" text="-" styleClass="inv-amount" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                <Label text="Tax (12%)" styleClass="inv-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_tax" text="-" styleClass="inv-amount" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                <Label text="Date" styleClass="inv-key" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <Label fx:id="inv_date" text="-" styleClass="inv-val" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                            </GridPane>
+
+                            <Separator/>
+
+                            <HBox alignment="CENTER_LEFT" style="-fx-padding: 6 0;">
+                                <Label text="TOTAL AMOUNT" styleClass="inv-total-label" HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="inv_total" text="Rs. 0.00" styleClass="inv-total-value"/>
+                            </HBox>
+
+                            <Label text="Thank you for staying at KARAVALI RETREAT." styleClass="invoice-footer-msg"/>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+
+                <VBox VBox.vgrow="ALWAYS" alignment="CENTER" spacing="10"
+                      styleClass="invoice-placeholder-card">
+                    <Label text="IN" styleClass="placeholder-mark"/>
+                    <Label text="Select a bill from the table" styleClass="invoice-placeholder"/>
+                    <Label text="to view its full invoice here." styleClass="invoice-placeholder"/>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

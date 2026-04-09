@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.fxml.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.karavaliretreat.controller.MainController"
+            stylesheets="@../css/style.css"
+            styleClass="root-pane">
+    <top>
+        <HBox styleClass="app-header" alignment="CENTER_LEFT" spacing="14">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <StackPane styleClass="brand-mark">
+                    <Label text="KR" styleClass="logo-icon"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label text="KARAVALI RETREAT" styleClass="app-name"/>
+                    <Label text="Hotel Management System" styleClass="app-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="8" alignment="CENTER" styleClass="top-status">
+                <Region styleClass="status-dot"/>
+                <VBox spacing="0">
+                    <Label text="System Online" styleClass="status-title"/>
+                    <Label text="All core modules are available" styleClass="status-subtitle"/>
+                </VBox>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Dashboard" fx:id="dashboardTab">
+                <ScrollPane fitToWidth="true" styleClass="dashboard-scroll">
+                    <VBox spacing="24" styleClass="page-content">
+                        <VBox styleClass="page-hero" spacing="8">
+                            <Label text="DASHBOARD" styleClass="eyebrow"/>
+                            <Label text="Hotel Overview" styleClass="page-title"/>
+                        </VBox>
+
+                        <GridPane styleClass="dashboard-grid">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                            </columnConstraints>
+
+                            <VBox styleClass="stat-card" GridPane.columnIndex="0" spacing="10">
+                                <Label text="ROOMS" styleClass="stat-kicker"/>
+                                <Label fx:id="totalRoomsLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Total Rooms" styleClass="stat-label"/>
+                            </VBox>
+
+                            <VBox styleClass="stat-card stat-card-green" GridPane.columnIndex="1" spacing="10">
+                                <Label text="OPEN" styleClass="stat-kicker"/>
+                                <Label fx:id="availableRoomsLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Available" styleClass="stat-label"/>
+                            </VBox>
+
+                            <VBox styleClass="stat-card stat-card-red" GridPane.columnIndex="2" spacing="10">
+                                <Label text="LIVE" styleClass="stat-kicker"/>
+                                <Label fx:id="occupiedRoomsLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Occupied" styleClass="stat-label"/>
+                            </VBox>
+
+                            <VBox styleClass="stat-card stat-card-gold" GridPane.columnIndex="3" spacing="10">
+                                <Label text="RATIO" styleClass="stat-kicker"/>
+                                <Label fx:id="occupancyRateLabel" text="0%" styleClass="stat-value"/>
+                                <Label text="Occupancy Rate" styleClass="stat-label"/>
+                            </VBox>
+                        </GridPane>
+
+                        <GridPane styleClass="dashboard-grid">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                            </columnConstraints>
+
+                            <VBox styleClass="stat-card" GridPane.columnIndex="0" spacing="10">
+                                <Label text="GUESTS" styleClass="stat-kicker"/>
+                                <Label fx:id="totalCustomersLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Registered Guests" styleClass="stat-label"/>
+                            </VBox>
+
+                            <VBox styleClass="stat-card" GridPane.columnIndex="1" spacing="10">
+                                <Label text="ACTIVE" styleClass="stat-kicker"/>
+                                <Label fx:id="activeBookingsLabel" text="0" styleClass="stat-value"/>
+                                <Label text="Active Bookings" styleClass="stat-label"/>
+                            </VBox>
+
+                            <VBox styleClass="stat-card stat-card-green" GridPane.columnIndex="2" spacing="10">
+                                <Label text="MONTHLY" styleClass="stat-kicker"/>
+                                <Label fx:id="monthlyRevenueLabel" text="Rs. 0.00" styleClass="stat-value"/>
+                                <Label text="This Month Revenue" styleClass="stat-label"/>
+                            </VBox>
+
+                            <VBox styleClass="stat-card stat-card-gold" GridPane.columnIndex="3" spacing="10">
+                                <Label text="LIFETIME" styleClass="stat-kicker"/>
+                                <Label fx:id="totalRevenueLabel" text="Rs. 0.00" styleClass="stat-value"/>
+                                <Label text="Total Revenue" styleClass="stat-label"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <Tab text="Rooms" fx:id="roomTab">
+                <fx:include fx:id="room" source="RoomView.fxml"/>
+            </Tab>
+
+            <Tab text="Guests" fx:id="guestTab">
+                <fx:include fx:id="customer" source="CustomerView.fxml"/>
+            </Tab>
+
+            <Tab text="Bookings" fx:id="bookingTab">
+                <fx:include fx:id="booking" source="BookingView.fxml"/>
+            </Tab>
+
+            <Tab text="Billing" fx:id="billingTab">
+                <fx:include fx:id="billing" source="BillingView.fxml"/>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="app-footer" alignment="CENTER">
+            <padding><Insets top="8" bottom="8"/></padding>
+            <Label text="KARAVALI RETREAT | Hotel Management System | 2026" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

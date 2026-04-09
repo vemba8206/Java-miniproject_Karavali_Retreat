@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.karavaliretreat.controller.RoomController"
+            styleClass="page-root">
+    <center>
+        <SplitPane dividerPositions="0.63" styleClass="split-pane">
+            <VBox spacing="14" styleClass="table-section">
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Room Inventory" styleClass="section-title"/>
+                        <Label text="Manage all hotel rooms and availability" styleClass="section-subtitle"/>
+                    </VBox>
+                    <HBox styleClass="module-badge">
+                        <Label text="OPERATIONS" styleClass="module-badge-text"/>
+                    </HBox>
+                    <Button text="Add New Room" styleClass="btn-primary" onAction="#onNewRoom"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField"
+                               promptText="Search by number, type, or status"
+                               styleClass="search-field"
+                               HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="sortBox" styleClass="combo-box-styled" prefWidth="175"/>
+                </HBox>
+
+                <TableView fx:id="roomTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colNumber" text="ROOM #" prefWidth="80"/>
+                        <TableColumn fx:id="colType" text="TYPE" prefWidth="95"/>
+                        <TableColumn fx:id="colPrice" text="PRICE/NIGHT" prefWidth="115"/>
+                        <TableColumn fx:id="colStatus" text="STATUS" prefWidth="125"/>
+                        <TableColumn fx:id="colDescription" text="DESCRIPTION" prefWidth="200"/>
+                        <TableColumn fx:id="colAction" text="ACTIONS" prefWidth="155"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No rooms found. Add your first room to begin." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="16" styleClass="form-section">
+                <VBox spacing="3">
+                    <Label fx:id="formTitleLabel" text="Add New Room" styleClass="form-title"/>
+                    <Label text="Fill in the room details below" styleClass="form-subtitle"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="13">
+                    <VBox spacing="5">
+                        <Label text="Room Number" styleClass="field-label"/>
+                        <TextField fx:id="roomNumberField"
+                                   promptText="e.g. 201"
+                                   styleClass="input-field"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Room Type" styleClass="field-label"/>
+                        <ComboBox fx:id="roomTypeBox" maxWidth="Infinity" styleClass="combo-box-styled"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Price Per Night (Rs.)" styleClass="field-label"/>
+                        <TextField fx:id="priceField"
+                                   promptText="e.g. 2499.00"
+                                   styleClass="input-field"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Description (Optional)" styleClass="field-label"/>
+                        <TextField fx:id="descriptionField"
+                                   promptText="Room features, view, floor"
+                                   styleClass="input-field"/>
+                    </VBox>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <VBox spacing="8">
+                    <Button text="Save Room" styleClass="btn-primary" maxWidth="Infinity" onAction="#onSaveRoom"/>
+                    <Button text="Clear Form" styleClass="btn-ghost" maxWidth="Infinity" onAction="#onNewRoom"/>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

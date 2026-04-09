@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.karavaliretreat.controller.BookingController"
+            styleClass="page-root">
+    <center>
+        <SplitPane dividerPositions="0.60" styleClass="split-pane">
+            <VBox spacing="14" styleClass="table-section">
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="module-header">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="Booking Records" styleClass="section-title"/>
+                        <Label text="View and manage all hotel reservations" styleClass="section-subtitle"/>
+                    </VBox>
+                    <HBox styleClass="module-badge">
+                        <Label text="RESERVATIONS" styleClass="module-badge-text"/>
+                    </HBox>
+                    <ComboBox fx:id="filterCombo" styleClass="combo-box-styled" prefWidth="138"/>
+                </HBox>
+
+                <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="colBookingId" text="BOOKING ID" prefWidth="105"/>
+                        <TableColumn fx:id="colCustomerId" text="GUEST ID" prefWidth="95"/>
+                        <TableColumn fx:id="colRoomNumber" text="ROOM" prefWidth="70"/>
+                        <TableColumn fx:id="colCheckIn" text="CHECK-IN" prefWidth="105"/>
+                        <TableColumn fx:id="colCheckOut" text="CHECK-OUT" prefWidth="105"/>
+                        <TableColumn fx:id="colAmount" text="TOTAL" prefWidth="105"/>
+                        <TableColumn fx:id="colBookingStatus" text="STATUS" prefWidth="100"/>
+                        <TableColumn fx:id="colBookingAction" text="ACTIONS" prefWidth="185"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No bookings yet. Create a new booking to begin." styleClass="table-placeholder"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="14" styleClass="form-section">
+                <VBox spacing="3">
+                    <Label text="New Reservation" styleClass="form-title"/>
+                    <Label text="Book a room for a registered guest" styleClass="form-subtitle"/>
+                </VBox>
+
+                <Separator/>
+
+                <ScrollPane fitToWidth="true" styleClass="form-scroll" VBox.vgrow="ALWAYS">
+                    <VBox spacing="13">
+                        <VBox spacing="5">
+                            <Label text="Guest *" styleClass="field-label"/>
+                            <ComboBox fx:id="customerCombo"
+                                      maxWidth="Infinity"
+                                      promptText="Select registered guest"
+                                      styleClass="combo-box-styled"/>
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label text="Available Room *" styleClass="field-label"/>
+                            <ComboBox fx:id="roomCombo"
+                                      maxWidth="Infinity"
+                                      promptText="Select available room"
+                                      styleClass="combo-box-styled"/>
+                        </VBox>
+
+                        <HBox spacing="12">
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Check-In Date *" styleClass="field-label"/>
+                                <DatePicker fx:id="checkInPicker" maxWidth="Infinity" styleClass="date-picker"/>
+                            </VBox>
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <Label text="Check-Out Date *" styleClass="field-label"/>
+                                <DatePicker fx:id="checkOutPicker" maxWidth="Infinity" styleClass="date-picker"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="5">
+                            <Label text="Special Requests" styleClass="field-label"/>
+                            <TextArea fx:id="notesArea"
+                                      promptText="Any special requests or notes"
+                                      prefRowCount="3"
+                                      styleClass="text-area-styled"/>
+                        </VBox>
+
+                        <VBox styleClass="preview-box" spacing="5">
+                            <Label text="BOOKING PREVIEW" styleClass="preview-title"/>
+                            <Label fx:id="previewLabel"
+                                   text="Select room and dates to preview charges"
+                                   styleClass="preview-text"
+                                   wrapText="true"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+
+                <VBox spacing="8">
+                    <Button text="Confirm Booking" styleClass="btn-primary" maxWidth="Infinity" onAction="#onCreateBooking"/>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
