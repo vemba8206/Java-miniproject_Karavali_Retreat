@@ -144,9 +144,6 @@ All data is saved automatically to `~/KaravaliRetreatData/` (your home directory
 
 ---
 
-## 👨‍💻 Author
-
-**Your Name** — [your.email@example.com]
 
 *Developed as part of the Object-Oriented Software Design Lab (OSDL) — Week 10 Final Project*
 
